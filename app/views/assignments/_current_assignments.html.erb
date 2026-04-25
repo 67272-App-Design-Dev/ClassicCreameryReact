@@ -1,0 +1,7 @@
+  <% if @current_assignments.empty? %>
+    <p><em>There are no current assignments at this time.</em></p>
+  <% else %>
+    <%= render :partial => "assignment_list", locals: {status: 'Current', assignments: @current_assignments} %>
+  <% end %>
+
+

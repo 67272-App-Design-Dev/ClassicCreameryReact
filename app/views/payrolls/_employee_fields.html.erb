@@ -1,0 +1,4 @@
+<%= f.input :employee_id, collection: Employee.active.alphabetical, include_blank: true %>
+<%# f.input :store_id, collection: Store.active.alphabetical, include_blank: true %>
+<%= f.input :start_date, as: :date, include_blank: false, label_html: { class: 'active' } %>
+<%= f.input :end_date, as: :date, include_blank: false, label_html: { class: 'active' } %>

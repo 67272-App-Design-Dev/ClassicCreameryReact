@@ -1,0 +1,12 @@
+<%= f.input :first_name, label_html: { class: 'active' } %>
+<%= f.input :last_name, label_html: { class: 'active' } %>
+<%= f.input :ssn, label_html: { class: 'active' } %>
+<%= f.input :date_of_birth, as: :string, input_html: { type: 'date' }, label_html: { class: 'active' } %>
+<%= f.input :phone, label_html: { class: 'active' } %>
+<% if current_user.admin_role? %>
+  <%= f.input :role, collection: Employee::ROLES_LIST, include_blank: true %>
+<% end %>
+<%= f.input :username, label_html: { class: 'active' } %>
+<%= f.input :password, label_html: { class: 'active' } %>
+<%= f.input :password_confirmation, label_html: { class: 'active' } %>
+<%= f.input :active %>

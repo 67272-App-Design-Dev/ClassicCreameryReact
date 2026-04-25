@@ -1,0 +1,27 @@
+<h4><%= status %> Assignments</h4>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th width="100">Start Date</th>
+        <th width="200">Store</th>
+        <th width="200">Employee</th>
+        <th width="100">Pay Grade Level</th>
+        <th width="75">Shift Count</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% assignments.each do |assignment| %>
+        <tr>
+          <td><%= link_to assignment.start_date.strftime('%m/%d/%y'), assignment_path(assignment)%></td>
+          <td><%= link_to assignment.store.name, store_path(assignment.store) %></td>
+          <td><%= link_to assignment.employee.proper_name, employee_path(assignment.employee) %></td>
+          <td class="text-center"><%= assignment.pay_grade.level %></td>
+          <td class="text-center"><%= assignment.shifts.count %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if assignments.respond_to?(:will_paginate) %>
+    <%= will_paginate assignments, previous_label: "Previous&nbsp;", next_label: "&nbsp;Next" %>  
+  <% end %>

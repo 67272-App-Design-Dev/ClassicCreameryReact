@@ -1,0 +1,8 @@
+<%= react_component("Employee", { employeeId: @employee.id.to_s }) %>
+
+<div class="row mt-3">
+  <div class="col-12">
+    <%= render :partial => 'partials/display_base_errors', locals: {object: @employee} %>
+    <%= render :partial => 'partials/object_options', locals: {model_name: 'employee', object: @employee} %>
+  </div>
+</div>

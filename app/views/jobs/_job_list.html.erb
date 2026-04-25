@@ -1,0 +1,39 @@
+<h4><%= state.capitalize %> Jobs at ClassicCreamery</h4>
+
+<% if jobs.empty? %>
+  <p>There are no <%= state.capitalize %> jobs at this time.</p>
+<% else %>
+
+  <table class="table table-striped">
+    <thead>
+      <th>Name</th>
+      <th>Description</th>
+      <th>&nbsp;</th>
+      <th>&nbsp;</th>
+    </thead>
+    <% for job in jobs %>
+      <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+        <td><%= job.name %></td>
+        <td><%= job.description %></td>
+
+        <td class="text-center">
+          <% if can? :edit, job %>
+            <%= link_to edit_job_path(job) do %>
+                  <i class="bi bi-pencil-square"></i>
+              <% end %>
+            <% end %>
+        </td>
+
+      <td class="text-center">
+        <% if can?(:destroy, job) && (job.shift_jobs.empty?) %>
+          <%= link_to(job_path(job), method: :delete, data: { confirm: 'Are you sure you wish to delete this information?' }) do %>
+              <i class="bi bi-trash"></i>
+          <% end %>
+        <% end %>
+      </td>
+      </tr>
+    <% end %>
+  </table>
+  <p class="supertiny"></p>
+  <br />
+<% end %>

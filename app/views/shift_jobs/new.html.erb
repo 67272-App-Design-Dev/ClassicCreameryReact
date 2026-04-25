@@ -1,0 +1,19 @@
+<div class="row">
+  <div class="col-md-7">
+    <h5>New job for <%= @employee.proper_name %> on <%= @shift.date.strftime("%-m/%-d") %></h5>
+    <%= simple_form_for(@shift_job) do |f| %>
+      <%= f.error_notification %>
+      <div class="row">
+        <div class="controls form-inputs">
+          <%= f.input :shift_id, as: :hidden, input_html: { value: @shift.id } %>
+          <%= f.input :job_id, collection: Job.alphabetical.active.to_a %>
+        </div>
+      </div>
+      <div class="row">
+        <div class="form-actions col-md-8">
+          <%= f.button :submit, class: 'btn btn-primary' %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

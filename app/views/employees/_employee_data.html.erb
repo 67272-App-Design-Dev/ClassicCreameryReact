@@ -1,0 +1,21 @@
+<div class="card">
+  <div class="card-body">
+    <h5><%= @employee.proper_name %></h5><br />
+
+    <b>Phone:&nbsp;&nbsp;</b><br>
+      <% number_to_phone @employee.phone %><br /><br />
+
+    <b>Social Security Number:&nbsp;&nbsp;</b><br>
+      <%= @employee.ssn %><br /><br />
+
+    <b>Date of Birth:&nbsp;&nbsp;</b><br>
+      <%= @employee.date_of_birth.to_datetime.strftime("%b %-d, %Y") %><br /><br />
+
+    <b>Username:&nbsp;&nbsp;</b><br>
+      <%= @employee.username %><br /><br />
+
+    <b>Active with ClassicCreamery?&nbsp;&nbsp;</b>
+      <%= @employee.active ? "Yes" : "No" %>
+      <br>
+  </div>
+</div>

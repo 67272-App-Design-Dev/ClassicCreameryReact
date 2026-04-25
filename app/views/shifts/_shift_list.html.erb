@@ -1,0 +1,29 @@
+  <h4><%= state.capitalize %> Shifts </h4>
+
+  <% if shifts.empty? %>
+  <p>There are no <%= state.downcase %> shifts.</p>
+  <% else %>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th width="80">Shift</th>
+        <th width="150">Employee</th>
+        <th width="150">Store</th>
+        <th width="100">Start</th>
+        <th width="100">End</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% shifts.each do |shift| %>
+      <tr>
+        <td><%= link_to shift.date.strftime("%-m/%-d"), shift_path(shift) %></td>
+        <td><%= link_to shift.employee.proper_name, employee_path(shift.employee) %></td>
+        <td><%= link_to shift.store.name, store_path(shift.store) %></td>
+        <td><%= shift.start_time.strftime("%l:%M %P") %></td>
+        <td><%= shift.end_time.strftime("%l:%M %P") %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+  <% end %>
+

@@ -1,0 +1,42 @@
+<div class="row">
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-header">
+        <div class="fw-bold">Earning for <%= @employee.proper_name %></div>
+        <div class="text-white-50 fw-normal" style="font-size: 0.82rem; margin-top: 2px;">
+          Earnings Period: <%= @dates.start_date.strftime("%-m/%-d/%y") %> - <%= @dates.end_date.strftime("%-m/%-d/%y") %>
+        </div>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-striped mb-0" style="box-shadow: none; border-radius: 0;">
+          <tbody>
+            <tr>
+              <th class="ps-4 fw-semibold text-muted border-0" style="width: 45%">Employee:</th>
+              <td class="border-0"><%= @employee_payroll.employee_name %></td>
+            </tr>
+            <tr>
+              <th class="ps-4 fw-semibold text-muted">SSN:</th>
+              <td><%= @employee_payroll.ssn %></td>
+            </tr>
+            <tr>
+              <th class="ps-4 fw-semibold text-muted">Pay Grade:</th>
+              <td><%= @employee_payroll.pay_grade %></td>
+            </tr>
+            <tr>
+              <th class="ps-4 fw-semibold text-muted">Pay Rate:</th>
+              <td><%= number_to_currency(@employee_payroll.pay_rate) %></td>
+            </tr>
+            <tr>
+              <th class="ps-4 fw-semibold text-muted">Hours Worked:</th>
+              <td><%= @employee_payroll.hours %></td>
+            </tr>
+            <tr>
+              <th class="ps-4 fw-bold">Earnings:</th>
+              <td class="fw-bold"><%= number_to_currency(@employee_payroll.pay_earned) %></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

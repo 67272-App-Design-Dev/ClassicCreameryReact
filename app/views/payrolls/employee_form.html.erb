@@ -1,0 +1,31 @@
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header">Employee Payroll Reporting</div>
+      <div class="card-body p-4">
+        <%= form_with url: employee_payroll_path, method: :get do %>
+          <div class="mb-3">
+            <label for="employee_id" class="form-label">Employee</label>
+            <%= select_tag 'employee_id',
+                  options_from_collection_for_select(@employees, "id", "name"),
+                  prompt: "Select Employee",
+                  class: "form-select" %>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-auto">
+              <label for="start_date" class="form-label">Start Date</label>
+              <%= date_field_tag 'start_date', nil, class: "form-control" %>
+            </div>
+            <div class="col-auto">
+              <label for="end_date" class="form-label">End Date</label>
+              <%= date_field_tag 'end_date', nil, class: "form-control" %>
+            </div>
+          </div>
+          <div class="form-actions">
+            <%= submit_tag 'Generate Report', class: 'btn btn-primary' %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+  <h4><%= @pay_grade.level %> Rate History</h4>
+
+  <% if @pay_grade_rate_history.empty? %>
+  <p>There are no pay rates for this pay grade yet.</p>
+  <% else %>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th width="100">Start</th>
+        <th width="100">End</th>
+        <th width="225">Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @pay_grade_rate_history.each do |pay_rate| %>
+      <tr>
+        <td><%= pay_rate.start_date.strftime("%-m/%-d/%y") %></td>
+        <td><%= pay_rate.end_date.nil? ? "n/a" : pay_rate.end_date.strftime("%-m/%-d/%y") %></td>
+        <td><%= number_to_currency pay_rate.rate %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+  <% end %>

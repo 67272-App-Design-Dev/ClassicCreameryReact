@@ -1,0 +1,26 @@
+  <h4><%= pluralize(@assignment.shifts.count, "Shift") %> </h4>
+
+  <% if @assignment.shifts.empty? %>
+  <p>There are no shifts for this assignment yet.</p>
+  <% else %>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th width="225">Shift</th>
+        <th width="100">Start</th>
+        <th width="100">End</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @assignment.shifts.each do |shift| %>
+      <tr>
+        <td><%= link_to shift.date.strftime("%-m/%-d"), shift_path(shift) %></td>
+        <td><%= shift.start_time.strftime("%l:%M %P") %></td>
+        <td><%= shift.end_time.strftime("%l:%M %P") %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+  <% end %>
+

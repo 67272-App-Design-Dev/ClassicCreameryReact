@@ -1,0 +1,35 @@
+<h4><%= state.capitalize %> Stores owned by ClassicCreamery</h4>
+
+<% if stores.empty? %>
+  <p>There are no <%= state.downcase %> stores at this time.</p>
+<% else %>
+
+  <table class="table table-striped">
+    <thead>
+      <th>Name</th>
+      <th>Current Assignments</th>
+      <th>Phone</th>
+      <th class="text-center">Options</th>
+    </thead>
+    <% stores.each do |store| %>
+      <tr>
+        <td><%= link_to store.name, store_path(store) %></td>
+        <td class="text-center"><%= store.assignments.current.count %></td>
+        <td><%= number_to_phone store.phone %></td>
+
+        <td class="text-center">
+          <% if can? :edit, store %>
+            <%= link_to edit_store_path(store) do %>
+              <i class="bi bi-pencil-square"></i>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+  <p class="supertiny"></p>
+  <br />
+  <% if stores.respond_to?(:will_paginate) %>
+    <%= will_paginate stores, previous_label: "Previous&nbsp;", next_label: "&nbsp;Next" %>  
+  <% end %>
+<% end %>

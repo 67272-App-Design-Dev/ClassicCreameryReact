@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Classic Creamery Management System</title>
+    <%= csrf_meta_tags %>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS (load first for navbar layout) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+    <!-- Custom Application CSS (Ice Cream Theme - load AFTER Bootstrap to override styles) -->
+    <%= stylesheet_link_tag "application" %>
+  </head>
+
+  <body>
+    <header>
+    <!-- Partials for the topbar and navigation -->
+    <%= render :partial => "partials/topbar" %>
+    <%= render :partial => "partials/nav" %>
+    <%#
+    <%= render :partial => "partials/topbar"
+    <% if logged_in? && current_user.role?(:customer)
+      <%= render :partial => "partials/customer_nav"
+    <% elsif logged_in? && current_user.role?(:admin)
+      <%= render :partial => "partials/nav"
+    <% else
+      <%= render :partial => "partials/guest_nav"
+    <% end
+    %>
+    </header>
+    <main>
+    <div class="container">
+      <div class="row">
+        <div class="col-12" id="main_content">
+          <!-- Flash messages appear here -->
+          <%= render :partial => "partials/flash" %>
+
+          <!-- MAIN CONTENT OF TEMPLATE GOES HERE -->
+          <%= yield %>
+        </div>
+      </div>
+    </div>
+    </main>
+    
+    <%= render :partial => "partials/footer" %>
+    <%# javascript_importmap_tags %>
+    <%= javascript_include_tag "application" %>
+    <!-- Bootstrap JavaScript Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Flatpickr JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- React and React Components (loaded last) -->
+    <%= javascript_pack_tag "application" %>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<h4><%= state.capitalize %> Pay Grades at ClassicCreamery</h4>
+
+<% if pay_grades.empty? %>
+  <p>There are no <%= state.capitalize %> pay grades at this time.</p>
+<% else %>
+
+  <table class="table table-striped">
+    <thead>
+      <th>Level</th>
+      <th>&nbsp;</th>
+      <th>&nbsp;</th>
+
+    </thead>
+    <% for pay_grade in pay_grades %>
+      <tr class="<%= cycle('dg_list_line_odd', 'dg_list_line_even') %>">
+        <td><%= pay_grade.level %></td>
+        <td><%= link_to "Rate History", pay_grade_path(pay_grade) %></td>
+        <td class="text-center">
+          <% if can? :edit, pay_grade %>
+            <%= link_to edit_pay_grade_path(pay_grade) do %>
+                  <i class="bi bi-pencil-square"></i>
+              <% end %>
+            <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+  <p class="supertiny"></p>
+  <br />
+<% end %>

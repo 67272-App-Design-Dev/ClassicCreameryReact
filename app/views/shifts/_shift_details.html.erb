@@ -1,0 +1,29 @@
+<h3>Shift Details</h3>
+
+<p>
+  <b>Date</b>: <%= @shift.date.strftime("%-m/%-d") %>
+</p>
+
+<p>
+  <b>Store</b>: <%= link_to @shift.assignment.store.name, store_path(@shift.assignment.store) %>
+</p>
+
+<p>
+  <b>Employee</b>: <%= link_to @shift.assignment.employee.proper_name, employee_path(@shift.assignment.employee) %>
+</p>
+
+<p>
+  <b>Start Time</b>: <%= @shift.start_time.strftime("%l:%M %P") %>
+</p>
+
+<p>
+  <b>End Time</b>: <%= @shift.end_time.strftime("%l:%M %P") %>
+</p>
+
+<p>
+  <b>Status</b>: <%= @shift.status %>
+</p>
+
+<p>
+  <b>Notes</b>: <%= @shift.notes %>
+</p>

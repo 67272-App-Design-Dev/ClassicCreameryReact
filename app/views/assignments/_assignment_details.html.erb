@@ -1,0 +1,17 @@
+<h3>Assignment Details</h3>
+
+<p>
+  <b>Start Date</b>: <%= @assignment.start_date.strftime('%B %e, %Y') %>
+</p>
+
+<p>
+  <b>Store</b>: <%= link_to @store.name, store_path(@assignment.store) %>
+</p>
+
+<p>
+  <b>Employee</b>: <%= link_to @employee.proper_name, employee_path(@assignment.employee) %>
+</p>
+
+<p>
+  <b>Pay Grade Level</b>: <%= @assignment.pay_grade.level %>
+</p>

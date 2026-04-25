@@ -1,0 +1,3 @@
+<h4>Welcome, <%= current_user.proper_name %></h4>
+
+<%= react_component("EmployeeHome", { employeeId: current_user.id.to_s }) %>
